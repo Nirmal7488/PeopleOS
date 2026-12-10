@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: peopleos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: peopleos
+      POSTGRES_PASSWORD: peopleos_dev_password
+      POSTGRES_DB: peopleos
+    ports:
+      - "5432:5432"
+    volumes:
+      - peopleos_pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: peopleos-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - peopleos_redis_data:/data
+
+volumes:
+  peopleos_pg_data:
+  peopleos_redis_data:

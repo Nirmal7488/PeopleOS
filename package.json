@@ -1,29 +1,21 @@
 {
-  "name": "payroll-management-system",
+  "name": "peopleos",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev:web": "npm run dev --workspace=@peopleos/web",
+    "dev:api": "npm run start:dev --workspace=@peopleos/api",
+    "build": "npm run build --workspace=@peopleos/shared && npm run build --workspace=@peopleos/api && npm run build --workspace=@peopleos/web",
+    "lint": "npm run lint --workspace=@peopleos/web && npm run lint --workspace=@peopleos/api",
+    "typecheck": "npm run typecheck --workspace=@peopleos/shared && npm run typecheck --workspace=@peopleos/api && npm run typecheck --workspace=@peopleos/web",
+    "db:generate": "npm run prisma:generate --workspace=@peopleos/api",
+    "db:migrate": "npm run prisma:migrate --workspace=@peopleos/api"
   },
-  "dependencies": {
-    "firebase": "^11.8.1",
-    "next": "15.3.3",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.21",
-    "eslint": "^9",
-    "eslint-config-next": "15.3.3",
-    "postcss": "^8.5.4",
-    "tailwindcss": "^4.1.8",
-    "typescript": "^5"
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
